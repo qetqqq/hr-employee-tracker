@@ -5,6 +5,10 @@
   "main": "src/server.js",
   "scripts": {
     "scripts": {
+      "scripts": {
+        "start": "node src/server.js",
+        "dev": "node --watch src/server.js"
+      },
       "start": "node src/server.js",
       "dev": "node --watch src/server.js"
     },
