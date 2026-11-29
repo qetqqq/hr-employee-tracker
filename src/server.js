@@ -14,6 +14,9 @@ app.use('/api/employees', employeesRouter);
 async function start() {
   try {
     await getDb();
+    app.use((req, res) => {
+      res.status(404).json({ error: 'Not found' });
+    });
     app.listen(PORT, () => {
       console.log(`Server is running at http://localhost:${PORT}`);
     });
