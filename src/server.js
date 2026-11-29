@@ -24,3 +24,16 @@ async function start() {
 }
 
 start();
+function shutdown(signal) {
+  console.log(`Received ${signal}, shutting down...`);
+  if (typeof server !== 'undefined' && server.close) {
+    server.close(() => {
+      process.exit(0);
+    });
+  } else {
+    process.exit(0);
+  }
+}
+
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
